@@ -1,0 +1,93 @@
+@import "@fontsource-variable/sofia-sans/wght.css";
+@import "@fontsource-variable/sofia-sans-extra-condensed/wght.css";
+
+:root {
+  color-scheme: light;
+  --yellow: #f7c325;
+  --sky: #8fcdea;
+  --ink: #16233f;
+  --tin: #fdfcf6;
+  --red: #d9372c;
+  --body: "Sofia Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --poster: "Sofia Sans Extra Condensed Variable", "Arial Narrow", Impact, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  background: var(--ink);
+  color: var(--tin);
+  font: 400 16px/1.45 var(--body);
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+main { display: flex; flex-direction: column; height: 100dvh; position: relative; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+#dock :focus-visible { outline-color: var(--yellow); }
+
+.brand { position: absolute; z-index: 2; top: 10px; left: 20px; font: 800 30px/1 var(--poster); }
+.brand a { color: var(--ink); text-decoration: none; display: block; padding: 6px 0; }
+
+#stage { flex: 1; min-height: 0; position: relative; background: var(--yellow); }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
+#caption {
+  position: absolute; z-index: 2; top: 14px; right: 20px; max-width: min(56%, 34ch);
+  color: var(--ink); text-align: right; font-weight: 500; text-wrap: balance;
+}
+
+#dock { padding: 14px 20px max(14px, env(safe-area-inset-bottom)); display: grid; gap: 12px; width: 100%; max-width: 1100px; margin-inline: auto; }
+
+#names { display: flex; align-items: flex-end; gap: 12px; }
+#names label { flex: 1; display: grid; gap: 4px; font-size: 14px; }
+#names input {
+  width: 100%; height: 52px; padding: 0 14px; border: 0; border-radius: 4px;
+  background: var(--tin); color: var(--ink); font: 700 30px/1 var(--poster);
+}
+#names input::placeholder { color: #69738a; font-weight: 500; opacity: 1; }
+.vs { font: 800 26px/52px var(--poster); }
+#go {
+  height: 52px; padding: 0 30px; border: 0; border-radius: 4px; background: var(--red);
+  color: #fff; font: 800 30px/1 var(--poster);
+}
+#go:hover { background: #c02a20; }
+#go:active { transform: translateY(2px); }
+
+.row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+#facts { font-size: 15px; color: #d5dbe8; max-width: 76ch; }
+.tools { display: flex; gap: 8px; flex: none; }
+.tools button, #playback button {
+  min-height: 44px; padding: 0 14px; border-radius: 4px; border: 2px solid #56627f; background: none; font-size: 15px; font-weight: 600; white-space: nowrap;
+}
+.tools button:hover, #playback button:hover { border-color: var(--tin); }
+button[aria-pressed="true"] { background: var(--tin); color: var(--ink); border-color: var(--tin) !important; }
+
+#playback { display: flex; align-items: center; gap: 12px; }
+#playback #play { width: 44px; padding: 0; border: 0; background: var(--tin); color: var(--ink); display: grid; place-items: center; }
+#play svg { width: 22px; height: 22px; fill: currentColor; }
+#clock { font-variant-numeric: tabular-nums; min-width: 4.2em; text-align: right; }
+#scrub { flex: 1; height: 44px; accent-color: var(--yellow); background: none; cursor: pointer; }
+
+@media (max-width: 640px) {
+  .brand { left: 16px; top: 6px; }
+  #caption { right: 16px; top: 10px; font-size: 15px; max-width: 58%; }
+  #dock { padding-inline: 16px; gap: 10px; padding-top: 10px; }
+  #names { flex-wrap: wrap; gap: 8px; }
+  #names label { flex: 1 1 0; }
+  #names input { height: 48px; font-size: 26px; padding-inline: 10px; }
+  .vs { line-height: 48px; font-size: 22px; }
+  #go { flex: 1 0 100%; height: 48px; }
+  .row { flex-direction: column; align-items: stretch; gap: 10px; }
+  .tools button { flex: 1; }
+  #facts { font-size: 14px; line-height: 1.35; min-height: 4.05em; }
+  #slow { padding-inline: 10px; }
+  #verdict { font-size: 24px; min-height: 1.05em; }
+}
+@media (max-height: 520px) {
+  #facts { display: none; }
+  #dock { gap: 8px; padding-block: 8px; }
+}
+#verdict { font: 800 clamp(26px, 3.4vw, 38px)/1.05 var(--poster); font-variant-numeric: tabular-nums; }
+#verdict.final { color: var(--yellow); }
+#facts { overflow-wrap: anywhere; }
