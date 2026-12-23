@@ -2,6 +2,8 @@
 
 Type a name and get a walking machine. Type a friend's name too and the two machines race.
 
+**[Play it](https://saridakisstamatischristos.github.io/Gaitling/)**, or watch [Stamatis race Maria](https://saridakisstamatischristos.github.io/Gaitling/#stamatis-vs-maria).
+
 ![Two machines racing: Ada leads Eleni over washboard ground](docs/race.png)
 
 Every machine is a clockwork toy with legs made of rods and joints, all driven by one crank. It walks because its feet push on the ground, so it can slip on ice, trip on a kerb, wind down or fall over.
@@ -24,7 +26,9 @@ npx playwright install && npm run e2e   # browser tests against dist/
 
 ## Put it online
 
-The build is a folder of static files, so any host works. For GitHub Pages, set **Settings > Pages > Source** to "GitHub Actions", then run the **Publish site** workflow. To publish every push to `main` from then on, add a repository variable `PAGES` with the value `on`.
+Every push to `main` is tested and then published to https://saridakisstamatischristos.github.io/Gaitling/ by the **Publish site** workflow. In a fork, first set **Settings > Pages > Source** to "GitHub Actions".
+
+The build is a folder of static files, so any other host works too.
 
 ## How it works
 
